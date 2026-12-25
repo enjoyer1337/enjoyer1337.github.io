@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>enjoyer1337</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 0;
+  display: grid;
+  place-items: center;
+  background: #050505;
+  color: white;
+  font-family: Consolas, monospace;
+  overflow-x: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #ff003520, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(#ff003509 1px, transparent 1px),
+    linear-gradient(90deg, #ff003509 1px, transparent 1px);
+  background-size: 45px 45px;
+  pointer-events: none;
+}
+
+.profile {
+  position: relative;
+  width: min(390px, 92%);
+  padding: 35px;
+  text-align: center;
+  background: #10080bcc;
+  border: 1px solid #60202b;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 70px #ff003520;
+  transition: transform 0.15s ease;
+  animation: appear 1s ease;
+}
+
+.avatar {
+  width: 125px;
+  height: 125px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ff304f;
+  box-shadow: 0 0 35px #ff003550;
+  transition: 0.4s;
+}
+
+.avatar:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 60px #ff003580;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: -2px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px #ff003550;
+}
+
+#typing {
+  color: #ff4055;
+  font-size: 13px;
+  min-height: 20px;
+  margin-bottom: 30px;
+}
+
+#typing::after {
+  content: "_";
+  animation: blink 0.7s infinite;
+}
+
+a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px;
+  margin: 12px 0;
+  color: white;
+  background: #ffffff05;
+  border: 1px solid #ffffff15;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  background: #ff003515;
+  border-color: #ff304f;
+  box-shadow: 0 0 25px #ff003525;
+  transform: translateX(5px);
+}
+
+a span {
+  color: #ff4055;
+}
+
+footer {
+  margin-top: 30px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+#motion {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  background: #14090d;
+  border: 1px solid #60202b;
+  border-radius: 8px;
+  color: #aaa;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 25px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="grid"></div>
+<div class="glow" id="glow"></div>
+
+<main class="profile">
+
+  <img src="avatar.jpg" class="avatar" alt="Avatar">
+
+  <h1>enjoyer1337</h1>
+
+  <div id="typing">Developer.</div>
+
+  <a href="https://github.com/enjoyer1337"
+     target="_blank" rel="noopener noreferrer">
+    GitHub <span>↗</span>
+  </a>
+
+  <a href="https://t.me/arseney606"
+     target="_blank" rel="noopener noreferrer">
+    Telegram <span>↗</span>
+  </a>
+
+  <a href="https://www.instagram.com/arseney1337/"
+     target="_blank" rel="noopener noreferrer">
+    Instagram <span>↗</span>
+  </a>
+
+  <footer>ENJOYER // 2026</footer>
+
+</main>
+
+<button id="motion">Pause effects</button>
+
+<script>
+
+// Анимация текста
+
+const phrases = [
+  "Developer.",
+  "Welcome to my world.",
+  "Digital creator."
+];
+
+let phrase = 0;
+let letter = 0;
+let deleting = false;
+let paused = false;
+
+function type() {
+  if (paused) {
+    setTimeout(type, 200);
+    return;
+  }
+
+  const text = phrases[phrase];
+
+  document.getElementById("typing").textContent =
+    text.slice(0, letter);
+
+  if (!deleting) {
+    letter++;
+
+    if (letter > text.length) {
+      deleting = true;
+      setTimeout(type, 2000);
+      return;
+    }
+  } else {
+    letter--;
+
+    if (letter < 0) {
+      deleting = false;
+      letter = 0;
+      phrase = (phrase + 1) % phrases.length;
+    }
+  }
+
+  setTimeout(type, deleting ? 40 : 90);
+}
+
+type();
+
+// Движущиеся частицы
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+const particles = [];
+
+for (let i = 0; i < 120; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2.5 + 0.5,
+    vx: (Math.random() - 0.5) * 2.5,
+    vy: (Math.random() - 0.5) * 2.5,
+    opacity: Math.random() * 0.7 + 0.3
+  });
+}
+
+function animate() {
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+
+    if (!paused) {
+      p.x += p.vx;
+      p.y += p.vy;
+    }
+
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+
+    ctx.globalAlpha = p.opacity;
+    ctx.fillStyle = "#ff304f";
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = "#ff0035";
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+
+  });
+
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Свечение за курсором
+
+const glow = document.getElementById("glow");
+
+document.addEventListener("mousemove", e => {
+  if (paused) return;
+
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+
+// 3D-эффект
+
+const card = document.querySelector(".profile");
+
+card.addEventListener("mousemove", e => {
+  if (paused) return;
+
+  const rect = card.getBoundingClientRect();
+
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+  card.style.transform =
+    `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+});
+
+card.addEventListener("mouseleave", () => {
+  card.style.transform = "none";
+});
+
+// Остановка эффектов
+
+const motion = document.getElementById("motion");
+
+motion.addEventListener("click", () => {
+  paused = !paused;
+
+  motion.textContent =
+    paused ? "Resume effects" : "Pause effects";
+
+  card.style.transform = "none";
+});
+
+</script>
+
+</body>
+</html>
