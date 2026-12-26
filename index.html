@@ -1,101 +1,101 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ENJOYER — Digital Lab</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>enjoyer — Portfolio</title>
+  <script>
+    // Apply the saved override before the stylesheet paints the first frame.
+    try {
+      const theme = localStorage.getItem('enjoyer-theme')
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
 </head>
-<body>
-<div class="floating" aria-hidden="true">
-</div>
-<canvas id="ambient" aria-hidden="true">
-</canvas>
-<header>
-<a class="logo" href="#home">ENJOYER®</a>
-<nav>
-<a href="#home" data-i18n="0">HOME</a>
-<a href="#work" data-i18n="1">WORK</a>
-<a href="#about" data-i18n="2">ABOUT</a>
-<a href="#contact" data-i18n="3">CONTACT</a>
-</nav>
-<div class="languages" role="group" aria-label="Language">
-<button data-lang="en">EN</button>
-<button data-lang="ru">RU</button>
-<button data-lang="pl">PL</button>
-</div>
-</header>
-<main>
-<section class="hero" id="home">
-<div>
-<div class="eyebrow" data-i18n="4">INDEPENDENT CREATOR / 2026</div>
-<h1>enjoyer<span>.</span>
-</h1>
-<p data-i18n="6">Hi, I'm enjoyer. I explore web development, minimal design and interactive experiences.</p>
-<a class="button" href="#work" data-i18n="7">Explore my work ↘</a>
-</div>
-<div class="visual">
-<canvas id="scene" aria-label="Rotating abstract three-dimensional particle sculpture">
-</canvas>
-<div class="meta" data-i18n="11">FIG. 01 / PARTICLE STUDY</div>
-<button id="motion" type="button">Pause motion</button>
-</div>
-</section>
-<section id="work" class="reveal">
-<div class="eyebrow" data-i18n="12">01 / PROJECTS</div>
-<h2 data-i18n="13">Selected work.</h2>
-<div class="cards">
-<article class="card">
-<div class="preview">
-<span class="wordmark">enjoyer.</span>
-</div>
-<h3 data-i18n="14">Personal website</h3>
-<p data-i18n="15">My first interactive website, built with HTML, CSS and JavaScript.</p>
-<a class="button" href="https://github.com/enjoyer1337/enjoyer1337.github.io" target="_blank" rel="noopener noreferrer" data-i18n="16">Source repository ↗</a>
-</article>
-<article class="card">
-<div class="preview next">
-<span>NOVA<br>STUDIO</span>
-</div>
-<h3 data-i18n="17">Architecture concept</h3>
-<p data-i18n="18">Planned project — a minimalist architecture studio website.</p>
-<div class="meta" data-i18n="19">UPCOMING / NOT YET BUILT</div>
-</article>
-</div>
-</section>
-<section id="about" class="reveal">
-<div class="features">
-<div class="feature" data-i18n="8">001 / Web development</div>
-<div class="feature" data-i18n="9">002 / Creative design</div>
-<div class="feature" data-i18n="10">003 / Interactive experiences</div>
-</div>
-<div class="eyebrow" data-i18n="20">02 / ABOUT</div>
-<h2 data-i18n="21">Curiosity meets code.</h2>
-<p data-i18n="22">I'm learning to build websites that combine clean layouts, thoughtful details and creative interactions.</p>
-<h3 data-i18n="23">Currently exploring</h3>
-<div class="tags">
-<span>HTML</span>
-<span>CSS</span>
-<span>JavaScript</span>
-<span>GitHub</span>
-<span data-i18n="24">Creative coding</span>
-</div>
-</section>
-<section id="contact" class="reveal">
-<div class="eyebrow" data-i18n="25">03 / CONTACT</div>
-<h2 data-i18n="26">Let’s build something.</h2>
-<div class="links">
-<a href="https://github.com/enjoyer1337" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-<a href="https://t.me/arseney606" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-<a href="https://www.instagram.com/arseney1337/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-</div>
-</section>
-</main>
-<footer>
-<span>ENJOYER © 2026</span>
-<a href="#home" data-i18n="27">BACK TO TOP ↑</a>
-</footer>
-<script src="main.js">
-</script>
+<body id="home">
+  <header>
+    <a class="logo" href="#home" aria-label="enjoyer">e<span>.</span></a>
+    <nav>
+      <a href="#work" data-i18n="work">Work</a>
+      <a href="#about" data-i18n="about">About me</a>
+      <a href="#contact" data-i18n="contact">Contact</a>
+    </nav>
+    <div class="languages" role="group" aria-label="Language">
+      <button data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+      <button data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+    </div>
+    <label class="theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g class="system"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></g>
+        <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="dark" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+      </svg>
+      <select id="theme" aria-label="Theme">
+        <option value="system" data-i18n="system">System</option>
+        <option value="light" data-i18n="light">Light</option>
+        <option value="dark" data-i18n="dark">Dark</option>
+      </select>
+    </label>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>enjoyer<span>.</span></h1>
+        <p data-i18n="intro">I’m learning to build websites and make graphics that respond to movement.</p>
+        <a class="action" href="#work">
+          <span data-i18n="explore">See my work</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="visual">
+        <canvas id="scene" role="img" aria-label="A knot made of moving particles"></canvas>
+        <button id="motion" aria-label="Pause animation" aria-controls="scene">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="pause" d="M8 5v14m8-14v14"/>
+            <path class="play" d="M7 4v16l12-8Z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <section id="work">
+      <h2 data-i18n="work">Work</h2>
+      <article class="project">
+        <div class="print" aria-hidden="true"><canvas id="detail"></canvas></div>
+        <div>
+          <h3 data-i18n="website">Personal website</h3>
+          <p data-i18n="description">This portfolio is my first interactive site. I used HTML, CSS and JavaScript to build it.</p>
+          <a class="source" href="https://github.com/enjoyer1337/enjoyer1337.github.io" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="source">View code on GitHub</span> ↗
+          </a>
+        </div>
+      </article>
+      <article class="planned">
+        <h3>Nova Studio</h3>
+        <p data-i18n="nova">I’m planning a minimalist website for an architecture studio.</p>
+      </article>
+    </section>
+    <section id="about">
+      <h2 data-i18n="about">About me</h2>
+      <div>
+        <p data-i18n="bio">I like simple layouts and creative coding. I use GitHub to share what I’m working on.</p>
+        <p data-i18n="experiment">The knot above is made of 17,500 points. Move your pointer over it to see them scatter and come back together.</p>
+      </div>
+    </section>
+    <section id="contact">
+      <h2 data-i18n="contact">Contact</h2>
+      <div class="links">
+        <a href="https://t.me/arseney606" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+        <a href="https://github.com/enjoyer1337" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.instagram.com/arseney1337/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 enjoyer</span>
+    <a href="#home" data-i18n="top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

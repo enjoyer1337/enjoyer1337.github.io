@@ -1,133 +1,202 @@
+const root = document.documentElement
+const theme = document.querySelector('#theme')
+const motion = document.querySelector('#motion')
+const scene = document.querySelector('#scene')
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+let paused = false
+let language = 'en'
 
-const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),button=document.querySelector('#motion');
-let scatter=0,scatterTarget=0;
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,angle=0,mx=0,my=0,tx=0,ty=0,last=0;
-const points=[];
-for(let i=0;
-i<17500;
-i++){let u=Math.random()*Math.PI*2,v=Math.random()*Math.PI*2,r=.68+.16*Math.cos(3*u),s=.25+.055*Math.sin(5*u);
-points.push([(r+s*Math.cos(v))*Math.cos(2*u),(r+s*Math.cos(v))*Math.sin(2*u),s*Math.sin(v)+.37*Math.sin(3*u),Math.random(),Math.random()*2-1,Math.random()*2-1,Math.random()*2-1]);
-}function resize(){let d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth;
-canvas.width=Math.round(w*d);
-canvas.height=Math.round(w*d)}resize();
-addEventListener('resize',resize);
-canvas.addEventListener('pointermove',e=>{let b=canvas.getBoundingClientRect();
-tx=(e.clientX-b.left)/b.width-.5;
-ty=(e.clientY-b.top)/b.height-.5});
-canvas.addEventListener('pointerenter',()=>{scatterTarget=1});
-canvas.addEventListener('pointerleave',()=>{tx=ty=0;
-scatterTarget=0});
-function frame(t){let dt=Math.min((t-last)/1000,.05);
-last=t;
-if(!paused){angle+=dt*.32;
-scatter+=(scatterTarget-scatter)*Math.min(1,dt*3);
-mx+=(tx-mx)*.05;
-my+=(ty-my)*.05}let w=canvas.width,h=canvas.height;
-ctx.clearRect(0,0,w,h);
-let a=angle+mx,b=.55+my,c=Math.cos(a),s=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
-for(let p of points){let X=p[0]+p[4]*scatter*.19,Y=p[1]+p[5]*scatter*.19,Z=p[2]+p[6]*scatter*.19;
-let x=X*c+Z*s,z=-X*s+Z*c,y=Y*cb-z*sb;
-z=Y*sb+z*cb;
-let k=3/(3-z),scale=w*.386*k;
-ctx.fillStyle=`rgba(229,49,10,${Math.max(.09,Math.min(.9,.35+z*.3+p[3]*.22))})`;
-let size=Math.max(.65,w/355*k);
-ctx.fillRect(w/2+x*scale,h/2+y*scale,size,size)}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-function label(){button.textContent=motionLabels[language][paused?1:0];
-button.setAttribute('aria-pressed',String(paused))}const translations=[["HOME", "ГЛАВНАЯ", "START"],
-["WORK", "ПРОЕКТЫ", "PROJEKTY"],
-["ABOUT", "ОБО МНЕ", "O MNIE"],
-["CONTACT", "КОНТАКТЫ", "KONTAKT"],
-["INDEPENDENT CREATOR / 2026", "НЕЗАВИСИМЫЙ АВТОР / 2026", "NIEZALEŻNY TWÓRCA / 2026"],
-["Building digital experiences.", "Создаю цифровые проекты.", "Tworzę cyfrowe doświadczenia."],
-["Hi, I'm enjoyer. I explore web development, minimal design and interactive experiences.", "Привет, я enjoyer. Изучаю веб-разработку, минималистичный дизайн и интерактивные технологии.", "Cześć, jestem enjoyer. Poznaję tworzenie stron, minimalistyczny design i interaktywne technologie."],
-["Explore my work ↘", "Мои проекты ↘", "Zobacz moje projekty ↘"],
-["001 / Web development", "001 / Веб-разработка", "001 / Tworzenie stron"],
-["002 / Creative design", "002 / Креативный дизайн", "002 / Kreatywny design"],
-["003 / Interactive experiences", "003 / Интерактивные проекты", "003 / Interaktywne projekty"],
-["FIG. 01 / PARTICLE STUDY", "РИС. 01 / ИССЛЕДОВАНИЕ ЧАСТИЦ", "RYS. 01 / STUDIUM CZĄSTEK"],
-["01 / PROJECTS", "01 / ПРОЕКТЫ", "01 / PROJEKTY"],
-["Selected work.", "Избранные проекты.", "Wybrane projekty."],
-["Personal website", "Личный сайт", "Strona osobista"],
-["My first interactive website, built with HTML, CSS and JavaScript.", "Мой первый интерактивный сайт на HTML, CSS и JavaScript.", "Moja pierwsza interaktywna strona stworzona w HTML, CSS i JavaScript."],
-["Source repository ↗", "Исходный код ↗", "Kod źródłowy ↗"],
-["Architecture concept", "Архитектурный концепт", "Koncepcja architektoniczna"],
-["Planned project — a minimalist architecture studio website.", "Будущий проект — минималистичный сайт архитектурной студии.", "Planowany projekt — minimalistyczna strona studia architektonicznego."],
-["UPCOMING / NOT YET BUILT", "В ПЛАНАХ / ЕЩЁ НЕ СОЗДАН", "W PLANACH / JESZCZE NIE GOTOWY"],
-["02 / ABOUT", "02 / ОБО МНЕ", "02 / O MNIE"],
-["Curiosity meets code.", "Любопытство встречается с кодом.", "Ciekawość spotyka kod."],
-["I'm learning to build websites that combine clean layouts, thoughtful details and creative interactions.", "Учусь создавать сайты, объединяющие чистый дизайн, продуманные детали и интерактивность.", "Uczę się tworzyć strony łączące przejrzysty układ, dopracowane detale i kreatywne interakcje."],
-["Currently exploring", "Сейчас изучаю", "Obecnie poznaję"],
-["Creative coding", "Креативное программирование", "Kreatywne programowanie"],
-["03 / CONTACT", "03 / КОНТАКТЫ", "03 / KONTAKT"],
-["Let’s build something.", "Создадим что-то новое.", "Stwórzmy coś razem."],
-["BACK TO TOP ↑", "НАВЕРХ ↑", "NA GÓRĘ ↑"]];
-translations[6]=["I’m learning web development through minimal design and interactive experiments.","Изучаю веб-разработку, экспериментирую с минималистичным дизайном и интерактивной графикой.","Uczę się tworzyć strony, eksperymentując z minimalizmem i interaktywną grafiką."];
+const translations = {
+  ru: {
+    work: 'Проекты', about: 'Обо мне', contact: 'Контакты',
+    intro: 'Учусь делать сайты и создавать графику, которая реагирует на движение.',
+    explore: 'Мои проекты',
+    website: 'Личный сайт',
+    description: 'Это портфолио — мой первый интерактивный сайт. Я написал его на HTML, CSS и JavaScript.',
+    source: 'Код на GitHub',
+    nova: 'Планирую сделать минималистичный сайт для архитектурной студии.',
+    bio: 'Мне нравится простая вёрстка. Экспериментирую с графикой в браузере и выкладываю код на GitHub.',
+    experiment: 'Узел вверху страницы состоит из 17 500 точек. Проведи по нему пальцем или курсором, и точки разлетятся, а потом соберутся снова.',
+    top: 'Наверх ↑', system: 'Системная', light: 'Светлая', dark: 'Тёмная',
+    theme: 'Тема', languages: 'Язык', pause: 'Приостановить анимацию', play: 'Продолжить анимацию',
+    knot: 'Объёмный узел из движущихся частиц', title: 'Портфолио'
+  },
+  pl: {
+    work: 'Projekty', about: 'O mnie', contact: 'Kontakt',
+    intro: 'Uczę się tworzyć strony i grafikę, która reaguje na ruch.',
+    explore: 'Moje projekty',
+    website: 'Strona osobista',
+    description: 'To portfolio jest moją pierwszą interaktywną stroną. Do jej stworzenia wykorzystałem HTML, CSS i JavaScript.',
+    source: 'Kod na GitHubie',
+    nova: 'Planuję stworzyć minimalistyczną stronę dla pracowni architektonicznej.',
+    bio: 'Lubię proste układy stron. Eksperymentuję z grafiką w przeglądarce i publikuję kod na GitHubie.',
+    experiment: 'Węzeł u góry strony składa się z 17 500 punktów. Przesuń po nim palcem lub kursorem, a punkty rozproszą się i znów połączą.',
+    top: 'Do góry ↑', system: 'Systemowy', light: 'Jasny', dark: 'Ciemny',
+    theme: 'Motyw', languages: 'Język', pause: 'Wstrzymaj animację', play: 'Wznów animację',
+    knot: 'Węzeł z poruszających się cząstek', title: 'Portfolio'
+  },
+  en: {
+    theme: 'Theme', languages: 'Language', pause: 'Pause animation', play: 'Resume animation',
+    knot: 'A knot made of moving particles', title: 'Portfolio'
+  }
+}
 
-translations[21]=["About me","Обо мне","O mnie"];
+const labels = document.querySelectorAll('[data-i18n]')
+for (const el of labels) translations.en[el.dataset.i18n] = el.textContent
 
-translations[26]=["Get in touch","Связаться со мной","Kontakt"];
+function setLabel(el, text) {
+  el.title = text
+  el.setAttribute('aria-label', text)
+}
 
-const motionLabels={en:['Pause motion','Play motion'],ru:['Остановить анимацию','Запустить анимацию'],pl:['Wstrzymaj animację','Wznów animację']};
-let language='en';
-function setLanguage(lang){if(!['en','ru','pl'].includes(lang))lang='en';
-language=lang;
-document.documentElement.lang=lang;
-document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=translations[Number(el.dataset.i18n)][['en','ru','pl'].indexOf(lang)]);
-document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
-document.querySelector('#scene').setAttribute('aria-label',({en:'Rotating abstract particle sculpture',ru:'Вращающаяся абстрактная фигура из частиц',pl:'Obracająca się abstrakcyjna rzeźba z cząstek'})[lang]);
-label();
-try{localStorage.setItem('enjoyer-language',lang)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>setLanguage(el.dataset.lang));
-try{setLanguage(localStorage.getItem('enjoyer-language'))}catch{setLanguage('en')};
-button.onclick=()=>{paused=!paused;
-label()};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');
-observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(e=>{e.classList.add('pending');
-observer.observe(e)})}
+function updateMotion() {
+  motion.classList.toggle('paused', paused)
+  setLabel(motion, translations[language][paused ? 'play' : 'pause'])
+}
 
-// Subtle ambient particle field;
-// the existing motion control pauses both scenes.
-const ambient=document.getElementById('ambient'), ac=ambient.getContext('2d');
+function updateThemeLabel() {
+  const t = translations[language]
+  setLabel(theme, t.theme)
+  theme.title = t.theme + ' · ' + t[theme.value]
+}
 
-let aw=0,ah=0,ax=0,ay=0,px=0,py=0,at=0;
+function setLanguage(lang) {
+  language = ['ru', 'pl'].includes(lang) ? lang : 'en'
+  root.lang = language
+  const t = translations[language]
+  document.title = 'enjoyer — ' + t.title
+  for (const el of labels) el.textContent = t[el.dataset.i18n]
+  for (const el of document.querySelectorAll('[data-lang]')) {
+    el.setAttribute('aria-pressed', el.dataset.lang === language)
+  }
+  document.querySelector('.languages').setAttribute('aria-label', t.languages)
+  scene.setAttribute('aria-label', t.knot)
+  updateThemeLabel()
+  updateMotion()
+}
 
-const dust=Array.from({length:95},()=>({x:Math.random(),y:Math.random(),z:Math.random(),phase:Math.random()*6.28}));
+theme.value = root.dataset.theme || 'system'
+let savedLanguage
+try { savedLanguage = localStorage.getItem('enjoyer-language') } catch {}
+setLanguage(savedLanguage)
+for (const el of document.querySelectorAll('[data-lang]')) {
+  el.addEventListener('click', () => {
+    setLanguage(el.dataset.lang)
+    try { localStorage.setItem('enjoyer-language', language) } catch {}
+  })
+}
 
-function ambientResize(){aw=innerWidth;
-ah=innerHeight;
-const d=Math.min(devicePixelRatio||1,2);
-ambient.width=Math.round(aw*d);
-ambient.height=Math.round(ah*d);
-ac.setTransform(d,0,0,d,0,0)}
-ambientResize();
-addEventListener('resize',ambientResize);
+// Sample 70 twisting strands on a trefoil, with a fixed offset per particle
+// so the scattered points can always return to their original positions.
+const points = []
+const tau = Math.PI * 2
+for (let strand = 0; strand < 70; strand++) {
+  for (let i = 0; i < 250; i++) {
+    const u = (i + strand / 70) * tau / 250
+    const v = strand * tau / 70 + 3 * u + .5 * Math.sin(4 * u)
+    const tube = .25 + .042 * Math.sin(5 * u)
+    const r = .69 + .17 * Math.cos(3 * u) + tube * Math.cos(v)
+    points.push({
+      x: r * Math.cos(2 * u), y: r * Math.sin(2 * u), z: tube * Math.sin(v) + .4 * Math.sin(3 * u),
+      dx: Math.random() - .5, dy: Math.random() - .5, dz: Math.random() - .5
+    })
+  }
+}
 
-addEventListener('pointermove',e=>{ax=e.clientX/aw-.5;
-ay=e.clientY/ah-.5});
+const ctx = scene.getContext('2d')
+const detail = document.querySelector('#detail')
+const print = detail.getContext('2d')
+let angle = -.22, tilt = .48, turn = 0, spread = 0
+let targetX = 0, targetY = 0, hovering = false
+let visible = true, lastTime = 0, frameId = 0
 
-function ambientFrame(t){const dt=Math.min(.05,(t-(at||t))/1000);
-at=t;
-ac.clearRect(0,0,aw,ah);
-if(!paused){px+=(ax-px)*.035;
-py+=(ay-py)*.035}for(const p of dust){if(!paused){p.y=(p.y-dt*(.008+p.z*.016)+1)%1;
-p.x=(p.x+dt*.004*Math.sin(p.phase)+1)%1}const x=((p.x*aw+px*24*p.z)%aw+aw)%aw,y=((p.y*ah+py*24*p.z)%ah+ah)%ah;
-ac.fillStyle=`rgba(124,75,44,${.10+p.z*.30})`;
-ac.beginPath();
-ac.arc(x,y,.5+p.z*1.1,0,Math.PI*2);
-ac.fill()}requestAnimationFrame(ambientFrame)}
-requestAnimationFrame(ambientFrame);
+function render(context, a, b, scatter, color, zoom) {
+  const w = context.canvas.width
+  const c = Math.cos(a), s = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b)
+  context.clearRect(0, 0, w, w)
+  context.fillStyle = color
+  for (const p of points) {
+    const x = p.x + scatter * p.dx
+    const y = p.y + scatter * p.dy
+    const z = p.z + scatter * p.dz
+    const side = x * c + z * s
+    const depth = z * c - x * s
+    const up = y * cb - depth * sb
+    const front = y * sb + depth * cb
+    const scale = w * zoom / (1 - front / 4)
+    const size = scale * .008
+    context.globalAlpha = Math.min(1, Math.max(.11, .59 + front * .46))
+    context.fillRect(w / 2 + side * scale, w / 2 + up * scale, size, size)
+  }
+}
 
+function paint() {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches
+  render(ctx, angle + turn, tilt, spread, dark ? '#ff6837' : '#e63306', .39 - spread * .12)
+}
 
-const word=document.querySelector('.wordmark');
-addEventListener('scroll',()=>{if(!paused)word.style.transform=`translateX(${Math.min(scrollY,800)*.035}px)`},{passive:true});
+function resize() {
+  const ratio = Math.min(devicePixelRatio, 2)
+  scene.width = scene.height = Math.round(scene.clientWidth * ratio)
+  detail.width = detail.height = Math.round(detail.clientWidth * ratio)
+  render(print, .5, .76, 0, '#220b02', .76)
+  paint()
+}
+resize()
+window.addEventListener('resize', resize)
+systemDark.addEventListener('change', paint)
+theme.addEventListener('change', () => {
+  if (theme.value === 'system') delete root.dataset.theme
+  else root.dataset.theme = theme.value
+  try { localStorage.setItem('enjoyer-theme', theme.value) } catch {}
+  updateThemeLabel()
+  paint()
+})
 
-const floating=document.querySelector('.floating');
-document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointerenter',e=>{if(paused||e.pointerType==='touch')return;
-floating.textContent=card.querySelector('.preview').textContent;
-floating.classList.add('visible')});
-card.addEventListener('pointermove',e=>{floating.style.left=Math.max(0,Math.min(innerWidth-240,e.clientX+22))+'px';
-floating.style.top=Math.max(0,Math.min(innerHeight-145,e.clientY+22))+'px'});
-card.addEventListener('pointerleave',()=>floating.classList.remove('visible'))});
-button.addEventListener('click',()=>{document.body.classList.toggle('still',paused);
-floating.classList.remove('visible')});
+function animate(time) {
+  const dt = Math.min((time - lastTime) / 1000, .05)
+  lastTime = time
+  angle += dt * .29
+  turn += (targetX - turn) * dt * 5
+  tilt += (.48 + targetY - tilt) * dt * 5
+  spread += ((hovering ? .33 : 0) - spread) * dt * 4
+  paint()
+  frameId = requestAnimationFrame(animate)
+}
 
+function syncPlayback() {
+  cancelAnimationFrame(frameId)
+  if (visible && !paused) frameId = requestAnimationFrame(animate)
+}
+motion.addEventListener('click', () => {
+  paused = !paused
+  updateMotion()
+  syncPlayback()
+})
+function point(event) {
+  if (paused) return
+  const rect = scene.getBoundingClientRect()
+  targetX = (event.clientX - rect.left) / rect.width - .5
+  targetY = (event.clientY - rect.top) / rect.height - .5
+  hovering = true
+}
+function release() {
+  hovering = false
+  targetX = targetY = 0
+}
+scene.addEventListener('pointermove', point)
+scene.addEventListener('pointerdown', event => {
+  point(event)
+  // A short tap can end before the next animation frame.
+  if (!paused && event.pointerType === 'touch') spread = .3
+})
+scene.addEventListener('pointerleave', release)
+scene.addEventListener('pointercancel', release)
+scene.addEventListener('pointerup', release)
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    syncPlayback()
+  }).observe(scene)
+}
+syncPlayback()
