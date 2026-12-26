@@ -2,7 +2,8 @@ const root = document.documentElement
 const theme = document.querySelector('#theme')
 const motion = document.querySelector('#motion')
 const scene = document.querySelector('#scene')
-const preview = document.querySelector('.preview')
+const preview = document.querySelector('.preview img')
+const lightPreview = document.querySelector('.preview source')
 const systemDark = matchMedia('(prefers-color-scheme: dark)')
 let paused = false
 let language = 'en'
@@ -67,7 +68,9 @@ function isDark() {
 
 function updatePreview() {
   // Show the other theme so the screenshot stays distinct from the page.
-  preview.src = `preview-${isDark() ? 'light' : 'dark'}-${language}.png`
+  lightPreview.media = { system: '(prefers-color-scheme: dark)', dark: 'all', light: 'not all' }[theme.value]
+  lightPreview.srcset = `preview-light-${language}.png`
+  preview.src = `preview-dark-${language}.png`
 }
 
 function setLanguage(lang) {
@@ -150,10 +153,7 @@ function resize() {
 }
 resize()
 window.addEventListener('resize', resize)
-systemDark.addEventListener('change', () => {
-  updatePreview()
-  paint()
-})
+systemDark.addEventListener('change', paint)
 theme.addEventListener('change', () => {
   if (theme.value === 'system') delete root.dataset.theme
   else root.dataset.theme = theme.value

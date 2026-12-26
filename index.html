@@ -11,8 +11,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="main.js?v=3"></script>
 </head>
 <body id="home">
   <header>
@@ -63,7 +63,11 @@
     <section id="work">
       <h2 data-i18n="work">Work</h2>
       <article class="project">
-        <img class="preview" src="preview-light-en.png" width="1120" height="641" alt="" loading="lazy">
+        <picture class="preview">
+          <source media="(prefers-color-scheme: dark)" srcset="preview-light-en.png">
+          <img src="preview-dark-en.png" width="1120" height="641"
+               style="display:block;width:100%;height:auto" alt="" loading="lazy">
+        </picture>
         <div>
           <h3 data-i18n="website">Personal website</h3>
           <p data-i18n="description">This portfolio is my first interactive site. I used HTML, CSS and JavaScript to build it.</p>
