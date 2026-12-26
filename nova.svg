@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 641">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#b6bfbe"/><stop offset="1" stop-color="#f8efdb"/>
+    </linearGradient>
+    <linearGradient id="shade" x2=".8" y2=".6">
+      <stop stop-color="#38362f"/><stop offset="1" stop-color="#8f8577"/>
+    </linearGradient>
+    <linearGradient id="sunlight" x2=".3" y2="1">
+      <stop stop-color="#fff5df"/><stop offset="1" stop-color="#d8c9af"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#101817"/><stop offset="1" stop-color="#3d4743"/>
+    </linearGradient>
+    <pattern id="ribs" width="17" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#0d1311" d="M0 0h6v20H0z"/>
+      <path fill="#aba18a" d="M6 0h2v20H6z"/>
+    </pattern>
+    <pattern id="stone" width="142" height="93" patternUnits="userSpaceOnUse">
+      <path d="M0 93V0H142" fill="none" stroke="#382d23" opacity=".22" stroke-width="1.5"/>
+      <g fill="#382d23" opacity=".25">
+        <circle cx="11" cy="10" r="1.5"/><circle cx="131" cy="10" r="1.5"/>
+        <circle cx="11" cy="83" r="1.5"/><circle cx="131" cy="83" r="1.5"/>
+      </g>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence baseFrequency=".44" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="step">
+      <path d="M0 0H319V13H0Z" fill="#62584b"/>
+      <path d="M0 0H319L330 -4H11Z" fill="#fff5dd"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1120v641H0z"/>
+  <circle cx="262" cy="201" r="112" fill="#f45326"/>
+  <path d="M0 460 185 405 286 431 474 370V641H0Z" fill="#9d9d90"/>
+  <path d="M0 500 399 421V641H0Z" fill="#686c61"/>
+  <path d="M0 541 1120 469V641H0Z" fill="#e1d4ba"/>
+  <!-- Deep loggia behind the cantilever. -->
+  <path d="M338 277H1120V527H338Z" fill="#242824"/>
+  <path d="M415 262H1120V508H415Z" fill="url(#glass)"/>
+  <path fill="url(#ribs)" d="M415 304H1120V508H415Z"/>
+  <path fill="url(#shade)" d="M305 265H419V515H305Z"/>
+  <path fill="#ebdfc9" d="M305 265H334V515H305Z"/>
+  <path d="M334 374 418 442V315H334Z" fill="#24231f"/>
+  <path fill="url(#shade)" d="M695 98 844 145V514H695Z"/>
+  <path fill="url(#sunlight)" d="M844 145 1120 54V514H844Z"/>
+  <path d="M844 145 1120 54V514H844Z" fill="url(#stone)"/>
+  <path d="M844 145 1120 54V268L844 448Z" fill="#2b211b" opacity=".48"/>
+  <path d="M734 62 1120 0V201L734 252Z" fill="#9c9180"/>
+  <path fill="#181a18" d="M212 327 728 244 1120 211 844 309 344 354Z"/>
+  <path fill="url(#shade)" d="M728 37 1120 156V219L728 247Z"/>
+  <path fill="url(#sunlight)" d="M212 234 728 37V247L212 327Z"/>
+  <path fill="url(#stone)" d="M212 234 728 37V247L212 327Z"/>
+  <path d="M212 324 728 244V247L212 327Z" fill="#fff2d5"/>
+  <!-- Foreground stair and parapet. -->
+  <path d="M92 641 410 508H1120V641Z" fill="#a89b88"/>
+  <path d="M0 592 518 520 788 641H0Z" fill="#575143"/>
+  <g transform="translate(397 513)">
+    <use href="#step"/><use href="#step" x="-18" y="13"/>
+    <use href="#step" x="-36" y="26"/><use href="#step" x="-54" y="39"/>
+    <use href="#step" x="-72" y="52"/><use href="#step" x="-90" y="65"/>
+    <use href="#step" x="-108" y="78"/><use href="#step" x="-126" y="91"/>
+    <use href="#step" x="-144" y="104"/><use href="#step" x="-162" y="117"/>
+  </g>
+  <path fill="#252421" d="M629 495 707 453V641H548V613Z"/>
+  <path fill="url(#sunlight)" d="M629 495 1120 394V641H629Z"/>
+  <path fill="url(#stone)" d="M629 495 1120 394V641H629Z"/>
+  <path d="M1120 514 797 641H1120Z" fill="#645c50"/>
+  <path d="M0 0h1120v641H0z" filter="url(#grain)" opacity=".21" style="mix-blend-mode:overlay"/>
+</svg>

@@ -11,8 +11,9 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="main.js?v=3"></script>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="main.js?v=4"></script>
 </head>
 <body id="home">
   <header>
@@ -44,7 +45,7 @@
     <section class="hero">
       <div>
         <h1>enjoyer<span>.</span></h1>
-        <p data-i18n="intro">I’m learning to build websites and make graphics that respond to movement.</p>
+        <p data-i18n="intro">I build websites and draw with code.</p>
         <a class="action" href="#work">
           <span data-i18n="explore">See my work</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
@@ -52,48 +53,68 @@
       </div>
       <div class="visual">
         <canvas id="scene" role="img" aria-label="A knot made of moving particles"></canvas>
-        <button id="motion" aria-label="Pause animation" aria-controls="scene">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="pause" d="M8 5v14m8-14v14"/>
-            <path class="play" d="M7 4v16l12-8Z"/>
-          </svg>
-        </button>
+        <div class="controls" role="group" aria-label="Animation">
+          <button data-form="knot" aria-pressed="true" aria-controls="scene">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 17C2 23-2 10 12 10S22 23 12 17 6 2 12 2s10 9 0 15Z"/>
+            </svg>
+          </button>
+          <button data-form="wave" aria-pressed="false" aria-controls="scene">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 9Q7 3 12 8T22 7M2 14Q7 8 12 13T22 12M2 19Q7 13 12 18T22 17"/>
+            </svg>
+          </button>
+          <button data-form="sphere" aria-pressed="false" aria-controls="scene">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5" transform="rotate(32 12 12)"/>
+            </svg>
+          </button>
+          <button id="motion" aria-label="Pause animation" aria-controls="scene">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause" d="M8 5v14m8-14v14"/>
+              <path class="play" d="M7 4v16l12-8Z"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
     <section id="work">
       <h2 data-i18n="work">Work</h2>
       <article class="project">
         <picture class="preview">
-          <source media="(prefers-color-scheme: dark)" srcset="preview-light-en.png">
-          <img src="preview-dark-en.png" width="1120" height="641"
+          <source media="(prefers-color-scheme: dark)" srcset="preview-light-en.png?v=4">
+          <img src="preview-dark-en.png?v=4" width="1120" height="641"
                style="display:block;width:100%;height:auto" alt="" loading="lazy">
         </picture>
         <div>
           <h3 data-i18n="website">Personal website</h3>
-          <p data-i18n="description">This portfolio is my first interactive site. I used HTML, CSS and JavaScript to build it.</p>
+          <p data-i18n="description">My first interactive site. I built this portfolio with HTML, CSS and JavaScript.</p>
           <a class="source" href="https://github.com/enjoyer1337/enjoyer1337.github.io" target="_blank" rel="noopener noreferrer">
             <span data-i18n="source">View code on GitHub</span> ↗
           </a>
         </div>
       </article>
-      <article class="planned">
-        <h3>Nova Studio</h3>
-        <p data-i18n="nova">I’m planning a minimalist website for an architecture studio.</p>
+      <article class="project">
+        <img class="preview" src="nova.svg" width="1120" height="641" alt="" loading="lazy">
+        <div>
+          <h3>Nova Studio</h3>
+          <p data-i18n="nova">A website I’m planning for an architecture studio. The illustration explores how light and shadow shape a façade.</p>
+        </div>
       </article>
     </section>
     <section id="about">
       <h2 data-i18n="about">About me</h2>
       <div>
-        <p data-i18n="bio">I like simple layouts and creative coding. I use GitHub to share what I’m working on.</p>
-        <p data-i18n="experiment">The knot above is made of 17,500 points. Move your pointer over it to see them scatter and come back together.</p>
+        <p data-i18n="bio">I’m learning web development by trying out ideas in the browser. I like clean layouts with room for a little play.</p>
+        <p data-i18n="experiment">The knot, wave and sphere at the top use the same 17,500 points. Try switching shapes or moving your finger across them.</p>
       </div>
     </section>
     <section id="contact">
       <h2 data-i18n="contact">Contact</h2>
       <div class="links">
-        <a href="https://t.me/arseney606" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-        <a href="https://github.com/enjoyer1337" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://www.instagram.com/arseney1337/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://t.me/arseney606" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
+        <a href="https://github.com/enjoyer1337" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+        <a href="https://www.instagram.com/arseney1337/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
       </div>
     </section>
   </main>
