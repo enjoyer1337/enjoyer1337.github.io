@@ -2,6 +2,7 @@ const root = document.documentElement
 const theme = document.querySelector('#theme')
 const motion = document.querySelector('#motion')
 const scene = document.querySelector('#scene')
+const preview = document.querySelector('.preview')
 const systemDark = matchMedia('(prefers-color-scheme: dark)')
 let paused = false
 let language = 'en'
@@ -60,6 +61,15 @@ function updateThemeLabel() {
   theme.title = t.theme + ' · ' + t[theme.value]
 }
 
+function isDark() {
+  return root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches
+}
+
+function updatePreview() {
+  // Show the other theme so the screenshot stays distinct from the page.
+  preview.src = `preview-${isDark() ? 'light' : 'dark'}-${language}.png`
+}
+
 function setLanguage(lang) {
   language = ['ru', 'pl'].includes(lang) ? lang : 'en'
   root.lang = language
@@ -71,6 +81,7 @@ function setLanguage(lang) {
   }
   document.querySelector('.languages').setAttribute('aria-label', t.languages)
   scene.setAttribute('aria-label', t.knot)
+  updatePreview()
   updateThemeLabel()
   updateMotion()
 }
@@ -104,8 +115,6 @@ for (let strand = 0; strand < 70; strand++) {
 }
 
 const ctx = scene.getContext('2d')
-const detail = document.querySelector('#detail')
-const print = detail.getContext('2d')
 let angle = -.22, tilt = .48, turn = 0, spread = 0
 let targetX = 0, targetY = 0, hovering = false
 let visible = true, lastTime = 0, frameId = 0
@@ -131,24 +140,25 @@ function render(context, a, b, scatter, color, zoom) {
 }
 
 function paint() {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches
-  render(ctx, angle + turn, tilt, spread, dark ? '#ff6837' : '#e63306', .39 - spread * .12)
+  render(ctx, angle + turn, tilt, spread, isDark() ? '#ff6837' : '#e63306', .39 - spread * .12)
 }
 
 function resize() {
   const ratio = Math.min(devicePixelRatio, 2)
   scene.width = scene.height = Math.round(scene.clientWidth * ratio)
-  detail.width = detail.height = Math.round(detail.clientWidth * ratio)
-  render(print, .5, .76, 0, '#220b02', .76)
   paint()
 }
 resize()
 window.addEventListener('resize', resize)
-systemDark.addEventListener('change', paint)
+systemDark.addEventListener('change', () => {
+  updatePreview()
+  paint()
+})
 theme.addEventListener('change', () => {
   if (theme.value === 'system') delete root.dataset.theme
   else root.dataset.theme = theme.value
   try { localStorage.setItem('enjoyer-theme', theme.value) } catch {}
+  updatePreview()
   updateThemeLabel()
   paint()
 })

@@ -137,8 +137,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1 }
 section + section, footer { border-top: 1px solid var(--line) }
 section + section { padding: clamp(54px, 6vw, 110px) 0 }
 .project { margin-top: 4vw }
-.print { width: 89%; background: #e83d13; overflow: hidden; aspect-ratio: 1.65 }
-#detail { margin-top: -19% }
+.preview { display: block; width: 89%; height: auto; border-radius: 8px }
 h3 + p, p + p { margin-top: 1em }
 .source { display: inline-block; margin-top: 24px; text-decoration: underline; text-underline-offset: 5px }
 .planned { border-top: 1px solid var(--line); margin-top: 4vw; padding-top: 4vw }
@@ -160,7 +159,7 @@ footer { justify-content: space-between; padding: 30px 0; color: var(--text); fo
   .visual { max-width: 435px; margin: 12px auto 0 }
   h2 { margin-bottom: 28px }
   .project { margin: 0 }
-  .print { width: 100%; margin-bottom: 24px }
+  .preview { width: 100%; margin-bottom: 24px }
   .planned { margin-top: 40px; padding-top: 36px }
   h3 + p, .planned p { margin-top: 14px }
   .links { flex-direction: column; align-items: start; font-size: 24px }
